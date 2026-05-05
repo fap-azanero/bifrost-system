@@ -1,0 +1,20 @@
+.clientes-container {
+  animation: fadeIn 0.3s ease-in;
+}
+
+.tipo-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tipo-badge.frecuente {
+  background-color: rgba(124, 58, 237, 0.2);
+  color: var(--accent);
+}
+
+.tipo-badge.nuevo {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-dim);
+}

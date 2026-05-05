@@ -1,0 +1,21 @@
+.inventory-modal-content {
+  background-color: var(--bg-card);
+  width: 100%;
+  max-width: 450px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 32px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.inventory-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.helper-text {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-top: 4px;
+}
