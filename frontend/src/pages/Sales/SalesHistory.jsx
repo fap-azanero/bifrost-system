@@ -48,8 +48,27 @@ const SalesHistory = () => {
       fetchSales();
   };
 
-  const handlePrint = () => {
-      window.print();
+  const handleExportExcel = async () => {
+    try {
+      const response = await fetch('http://localhost:8080/api/ventas/exportar', {
+        method: 'GET',
+      });
+      if (!response.ok) {
+        throw new Error('Error al generar el archivo Excel');
+      }
+      const blob = await response.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'historial_ventas.xlsx';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error('Error exporting excel:', error);
+      alert('Hubo un error al exportar a Excel');
+    }
   };
 
   const formatDate = (dateString) => {
@@ -64,8 +83,8 @@ const SalesHistory = () => {
           <h2>Historial de Ventas</h2>
           <p className="helper-text">Listado de todas las transacciones realizadas.</p>
         </div>
-        <button className="btn-primary" onClick={handlePrint} style={{ backgroundColor: '#10b981' }}>
-          🖨️ Exportar / Imprimir
+        <button className="btn-primary" onClick={handleExportExcel} style={{ backgroundColor: '#10b981' }}>
+          🖨️ Exportar a Excel
         </button>
       </div>
 

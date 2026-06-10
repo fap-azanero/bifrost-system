@@ -15,10 +15,14 @@ const Inventory = () => {
 
   const fetchInventory = async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/inventario');
-      const data = await response.json();
+      const [invRes, prodRes] = await Promise.all([
+        fetch('http://localhost:8080/api/inventario'),
+        fetch('http://localhost:8080/api/productos')
+      ]);
+      const invData = await invRes.json();
+      const prodData = await prodRes.json();
       
-      const grouped = data.reduce((acc, item) => {
+      const grouped = invData.reduce((acc, item) => {
         const prodId = item.producto.id;
         if (!acc[prodId]) {
           acc[prodId] = {
@@ -35,6 +39,17 @@ const Inventory = () => {
         acc[prodId].totalStock += item.stock;
         return acc;
       }, {});
+
+      // Add products that have no inventory records
+      prodData.forEach(prod => {
+        if (!grouped[prod.id]) {
+          grouped[prod.id] = {
+            ...prod,
+            totalStock: 0,
+            tallas: []
+          };
+        }
+      });
 
       setInventory(Object.values(grouped));
       setLoading(false);
