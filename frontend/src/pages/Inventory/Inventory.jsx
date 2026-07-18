@@ -16,8 +16,8 @@ const Inventory = () => {
   const fetchInventory = async () => {
     try {
       const [invRes, prodRes] = await Promise.all([
-        fetch('http://localhost:8080/api/inventario'),
-        fetch('http://localhost:8080/api/productos')
+        fetch('http://localhost:8081/api/inventario'),
+        fetch('http://localhost:8081/api/productos')
       ]);
       const invData = await invRes.json();
       const prodData = await prodRes.json();
@@ -62,8 +62,8 @@ const Inventory = () => {
   const handleDelete = async (prodId) => {
     console.log("1. Iniciando eliminación para producto ID:", prodId);
     try {
-      console.log("2. Enviando petición DELETE a:", `http://localhost:8080/api/inventario/producto/${prodId}`);
-      const res = await fetch(`http://localhost:8080/api/inventario/producto/${prodId}`, { 
+      console.log("2. Enviando petición DELETE a:", `http://localhost:8081/api/inventario/producto/${prodId}`);
+      const res = await fetch(`http://localhost:8081/api/inventario/producto/${prodId}`, { 
         method: 'DELETE'
       });
       

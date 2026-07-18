@@ -20,7 +20,7 @@ const ProductModal = ({ isOpen, onClose, onSave }) => {
 
   const fetchCategories = async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/categorias');
+      const response = await fetch('http://localhost:8081/api/categorias');
       const data = await response.json();
       setCategories(data);
       if (data.length > 0) {
@@ -43,7 +43,7 @@ const ProductModal = ({ isOpen, onClose, onSave }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const response = await fetch('http://localhost:8080/api/productos', {
+      const response = await fetch('http://localhost:8081/api/productos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)

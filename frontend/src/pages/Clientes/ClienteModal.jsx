@@ -22,7 +22,7 @@ const ClienteModal = ({ isOpen, onClose, onSave }) => {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('http://localhost:8080/api/clientes', {
+      const response = await fetch('http://localhost:8081/api/clientes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)

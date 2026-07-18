@@ -14,7 +14,7 @@ const Products = () => {
 
   const fetchProducts = async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/productos');
+      const response = await fetch('http://localhost:8081/api/productos');
       const data = await response.json();
       setProducts(data);
       setLoading(false);
@@ -26,7 +26,7 @@ const Products = () => {
 
   const handleDelete = async (id) => {
     try {
-      const res = await fetch(`http://localhost:8080/api/productos/${id}`, { method: 'DELETE' });
+      const res = await fetch(`http://localhost:8081/api/productos/${id}`, { method: 'DELETE' });
       if (res.ok) {
         alert('Producto eliminado con éxito.');
         fetchProducts();

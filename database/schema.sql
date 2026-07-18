@@ -1,5 +1,5 @@
 -- Esquema para PostgreSQL
--- Nota: Asegúrate de crear la base de datos 'bifrost_db' antes de ejecutar este script
+
 
 -- Tipos ENUM personalizados
 CREATE TYPE rol_usuario AS ENUM ('ADMIN', 'VENDEDOR');

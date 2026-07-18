@@ -33,7 +33,7 @@ const Reports = () => {
   useEffect(() => {
     const fetchVentas = async () => {
       try {
-        const response = await fetch('http://localhost:8080/api/ventas');
+        const response = await fetch('http://localhost:8081/api/ventas');
         const data = await response.json();
         setVentas(data);
         setLoading(false);

@@ -15,7 +15,7 @@ const SalesHistory = () => {
   const fetchSales = async () => {
     setLoading(true);
     try {
-      const response = await fetch('http://localhost:8080/api/ventas');
+      const response = await fetch('http://localhost:8081/api/ventas');
       const data = await response.json();
       setSales(data);
       setLoading(false);
@@ -32,7 +32,7 @@ const SalesHistory = () => {
     }
     setLoading(true);
     try {
-      const response = await fetch(`http://localhost:8080/api/ventas/filtrar?inicio=${startDate}&fin=${endDate}`);
+      const response = await fetch(`http://localhost:8081/api/ventas/filtrar?inicio=${startDate}&fin=${endDate}`);
       const data = await response.json();
       setSales(data);
       setLoading(false);
@@ -50,7 +50,7 @@ const SalesHistory = () => {
 
   const handleExportExcel = async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/ventas/exportar', {
+      const response = await fetch('http://localhost:8081/api/ventas/exportar', {
         method: 'GET',
       });
       if (!response.ok) {

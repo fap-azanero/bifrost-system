@@ -106,7 +106,7 @@ public class VentaController {
                 row.createCell(1).setCellValue(venta.getFecha() != null ? venta.getFecha().toString() : "");
                 
                 // Usando StringUtils de Apache Commons Lang3 para asegurar que no sea null
-                row.createCell(2).setCellValue(StringUtils.defaultIfBlank(venta.getMetodoPago() != null ? venta.getMetodoPago().name() : "", "N/A"));
+                row.createCell(2).setCellValue(StringUtils.defaultIfBlank(venta.getMetodoPago() != null ? venta.getMetodoPago() : "", "N/A"));
                 row.createCell(3).setCellValue(venta.getTotal().doubleValue());
                 
                 StringBuilder detallesStr = new StringBuilder();

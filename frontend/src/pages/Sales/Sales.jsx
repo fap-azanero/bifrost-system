@@ -15,8 +15,8 @@ const Sales = () => {
   const fetchInitialData = async () => {
     try {
       const [prodRes, invRes] = await Promise.all([
-        fetch('http://localhost:8080/api/productos'),
-        fetch('http://localhost:8080/api/inventario')
+        fetch('http://localhost:8081/api/productos'),
+        fetch('http://localhost:8081/api/inventario')
       ]);
       const prods = await prodRes.json();
       const inv = await invRes.json();
@@ -85,7 +85,7 @@ const Sales = () => {
     };
 
     try {
-      const response = await fetch('http://localhost:8080/api/ventas', {
+      const response = await fetch('http://localhost:8081/api/ventas', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

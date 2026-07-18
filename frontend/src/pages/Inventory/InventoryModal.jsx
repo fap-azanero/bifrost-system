@@ -25,8 +25,8 @@ const InventoryModal = ({ isOpen, onClose, onSave, productToEdit }) => {
   const fetchInitialData = async () => {
     try {
       const [prodRes, sizeRes] = await Promise.all([
-        fetch('http://localhost:8080/api/productos'),
-        fetch('http://localhost:8080/api/tallas')
+        fetch('http://localhost:8081/api/productos'),
+        fetch('http://localhost:8081/api/tallas')
       ]);
       const [prods, szs] = await Promise.all([prodRes.json(), sizeRes.json()]);
       setProducts(prods);
@@ -53,7 +53,7 @@ const InventoryModal = ({ isOpen, onClose, onSave, productToEdit }) => {
       
       // Obtener stock actual para pre-rellenar
       try {
-        const res = await fetch(`http://localhost:8080/api/inventario/producto/${prod.id}`);
+        const res = await fetch(`http://localhost:8081/api/inventario/producto/${prod.id}`);
         const currentInventory = await res.json();
         
         const initialEntries = {};
@@ -84,7 +84,7 @@ const InventoryModal = ({ isOpen, onClose, onSave, productToEdit }) => {
     };
 
     try {
-      const response = await fetch('http://localhost:8080/api/inventario/bulk', {
+      const response = await fetch('http://localhost:8081/api/inventario/bulk', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)

@@ -14,7 +14,7 @@ const Clientes = () => {
 
   const fetchClientes = async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/clientes');
+      const response = await fetch('http://localhost:8081/api/clientes');
       const data = await response.json();
       setClientes(data);
       setLoading(false);
@@ -27,7 +27,7 @@ const Clientes = () => {
   const handleDelete = async (id) => {
     if(!window.confirm("¿Estás seguro de que deseas eliminar este cliente?")) return;
     try {
-      const res = await fetch(`http://localhost:8080/api/clientes/${id}`, { method: 'DELETE' });
+      const res = await fetch(`http://localhost:8081/api/clientes/${id}`, { method: 'DELETE' });
       if (res.ok) {
         alert('Cliente eliminado con éxito.');
         fetchClientes();

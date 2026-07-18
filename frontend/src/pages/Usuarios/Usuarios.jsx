@@ -14,7 +14,7 @@ const Usuarios = () => {
 
   const fetchUsuarios = async () => {
     try {
-      const response = await fetch('http://localhost:8080/api/usuarios');
+      const response = await fetch('http://localhost:8081/api/usuarios');
       const data = await response.json();
       setUsuarios(data);
       setLoading(false);
@@ -27,7 +27,7 @@ const Usuarios = () => {
   const handleDelete = async (id) => {
     if(!window.confirm("¿Estás seguro de que deseas eliminar este usuario?")) return;
     try {
-      const res = await fetch(`http://localhost:8080/api/usuarios/${id}`, { method: 'DELETE' });
+      const res = await fetch(`http://localhost:8081/api/usuarios/${id}`, { method: 'DELETE' });
       if (res.ok) {
         alert('Usuario eliminado con éxito.');
         fetchUsuarios();
